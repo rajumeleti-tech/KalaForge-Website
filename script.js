@@ -1,0 +1,126 @@
+document.querySelectorAll('nav a, .btn').forEach(link => {
+
+    link.addEventListener('click', function(e) {
+
+        e.preventDefault();
+
+        const target = document.querySelector(this.getAttribute('href'));
+
+        if (!target) return;
+
+        const navbarHeight = document.querySelector(".navbar").offsetHeight;
+
+        // Perfect alignment under navbar
+        const targetPosition = target.offsetTop - navbarHeight;
+
+        const startPosition = window.pageYOffset;
+        const distance = targetPosition - startPosition;
+
+        const duration = 1200;
+
+        let start = null;
+
+        function animation(currentTime){
+
+            if(start===null) start=currentTime;
+
+            const timeElapsed=currentTime-start;
+
+            const progress=Math.min(timeElapsed/duration,1);
+
+            const ease=progress<0.5
+                ?2*progress*progress
+                :1-Math.pow(-2*progress+2,2)/2;
+
+            window.scrollTo(
+                0,
+                startPosition + distance*ease
+            );
+
+            if(timeElapsed<duration){
+                requestAnimationFrame(animation);
+            }
+
+        }
+
+        requestAnimationFrame(animation);
+
+    });
+
+});
+
+const sections=document.querySelectorAll("section");
+const navLinks=document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll",()=>{
+
+    let current="";
+
+    sections.forEach(section=>{
+
+        const sectionTop=section.offsetTop-120;
+
+        if(window.pageYOffset>=sectionTop){
+            current=section.getAttribute("id");
+        }
+
+    });
+
+    navLinks.forEach(link=>{
+
+        link.classList.remove("active");
+
+        if(link.getAttribute("href")==="#"+current){
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+const reveals=document.querySelectorAll(".reveal");
+
+function revealSections(){
+
+    reveals.forEach(section=>{
+
+        const windowHeight=window.innerHeight;
+        const revealTop=section.getBoundingClientRect().top;
+
+        if(revealTop<windowHeight-120){
+            section.classList.add("active");
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll",revealSections);
+
+revealSections();
+
+const cards=document.querySelectorAll(".reveal-card");
+
+function revealCards(){
+
+    cards.forEach((card,index)=>{
+
+        const top=card.getBoundingClientRect().top;
+
+        if(top<window.innerHeight-100){
+
+            setTimeout(()=>{
+
+                card.classList.add("show");
+
+            },index*150);
+
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll",revealCards);
+
+revealCards();
