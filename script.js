@@ -124,3 +124,33 @@ function revealCards(){
 window.addEventListener("scroll",revealCards);
 
 revealCards();
+
+// ============================
+// Mobile Hamburger Menu
+// ============================
+
+const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".navbar nav");
+
+menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+
+// Close menu after clicking a link
+document.querySelectorAll(".navbar nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        nav.classList.remove("active");
+    });
+});
+
+// Close menu when clicking outside
+document.addEventListener("click", (e) => {
+
+    if (
+        !nav.contains(e.target) &&
+        !menuToggle.contains(e.target)
+    ) {
+        nav.classList.remove("active");
+    }
+
+});
