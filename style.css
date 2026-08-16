@@ -12,7 +12,7 @@ body{
 }
 
 /* =========================
-   HERO
+HERO
 ========================= */
 
 .hero{
@@ -50,7 +50,7 @@ body{
         #E6C96A 35%,
         #D4AF37 70%,
         #9F7A1F 100%
-    );
+        );
 
     -webkit-background-clip:text;
     -webkit-text-fill-color:transparent;
@@ -67,7 +67,7 @@ body{
 }
 
 /* =========================
-   NAVBAR
+NAVBAR
 ========================= */
 
 .navbar{
@@ -171,8 +171,40 @@ nav a:hover::after{
     box-shadow:0 0 20px rgba(212,175,55,0.35);
 }
 
+/* Hero Scroll Down Arrow */
+
+.scroll-down{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin-top:25px;
+
+    color:#D4AF37;
+    font-size:28px;
+    text-decoration:none;
+
+    animation:scrollArrowPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollArrowPulse{
+
+    0%,
+    100%{
+        opacity:.45;
+        transform:translateY(0) scale(1);
+        text-shadow:0 0 5px rgba(212,175,55,.25);
+    }
+
+    50%{
+        opacity:1;
+        transform:translateY(8px) scale(1.12);
+        text-shadow:0 0 18px rgba(212,175,55,.75);
+    }
+}
+
 /* =========================
-   PORTFOLIO
+PORTFOLIO
 ========================= */
 
 .portfolio{
@@ -193,6 +225,12 @@ nav a:hover::after{
     display:grid;
     grid-template-columns:repeat(2,1fr);
     gap:16px;
+}
+
+.portfolio-grid .card:nth-child(3){
+    grid-column:1 / -1;
+    width:calc((100% - 16px) / 2);
+    justify-self:center;
 }
 
 .card{
@@ -222,6 +260,50 @@ nav a:hover::after{
     filter:brightness(.72);
 }
 
+/* First two portfolio images */
+
+.portfolio-grid .card:nth-child(1){
+    background:#65A1C5;
+}
+
+.portfolio-grid .card:nth-child(2){
+    background:#7CB3D1;
+}
+
+.portfolio-grid .card:nth-child(1) img,
+.portfolio-grid .card:nth-child(2) img{
+    object-fit:contain;
+    object-position:right center;
+    filter:brightness(1);
+}
+
+.portfolio-grid .card:nth-child(2) img{
+    object-position:65% center;
+}
+
+/* Prevent image cropping during hover */
+
+.portfolio-grid .card:nth-child(1):hover img,
+.portfolio-grid .card:nth-child(2):hover img{
+    transform:scale(1.04);
+}
+
+.portfolio-grid .card:nth-child(3){
+    background:#7CAFD2;
+}
+
+.portfolio-grid .card:nth-child(3) img{
+    object-fit:contain;
+    object-position:center;
+    filter:brightness(1);
+}
+
+/* Show the top portion of the Temple Models image */
+
+.portfolio-grid .card:first-child img{
+    object-position:center 20%;
+}
+
 .card::before{
     content:"";
     position:absolute;
@@ -231,7 +313,7 @@ nav a:hover::after{
         to top,
         rgba(0,0,0,.75),
         rgba(0,0,0,.15)
-    );
+        );
 
     z-index:1;
     transition:.4s;
@@ -297,7 +379,7 @@ nav a:hover::after{
 }
 
 /* =========================
-   SERVICES
+SERVICES
 ========================= */
 
 .services{
@@ -350,7 +432,7 @@ nav a:hover::after{
 }
 
 /* =========================
-   ABOUT
+ABOUT
 ========================= */
 
 .about{
@@ -404,7 +486,7 @@ nav a:hover::after{
     font-family:'Poppins',sans-serif;
 }
 /* =========================
-   SCROLL REVEAL
+SCROLL REVEAL
 ========================= */
 
 .reveal{
@@ -419,7 +501,7 @@ nav a:hover::after{
 }
 
 /* =========================
-   CARD REVEAL
+CARD REVEAL
 ========================= */
 
 .reveal-card{
@@ -434,11 +516,11 @@ nav a:hover::after{
 }
 
 /* =========================
-   CONTACT
+CONTACT
 ========================= */
 
 .contact{
-    padding:20px 8% 50px;
+    padding:10px 10% 90px;
     background:#0D0D0D;
     text-align:center;
     scroll-margin-top:85px;
@@ -525,8 +607,8 @@ nav a:hover::after{
     border-color:#D4AF37;
 
     box-shadow:
-    0 15px 40px rgba(212,175,55,.18),
-    inset 0 0 0 1px rgba(212,175,55,.12);
+        0 15px 40px rgba(212,175,55,.18),
+        inset 0 0 0 1px rgba(212,175,55,.12);
 }
 
 /* ---------- TITLE ---------- */
@@ -553,9 +635,8 @@ nav a:hover::after{
     color:#D4AF37;
 }
 
-
 /* =========================
-   FOOTER
+FOOTER
 ========================= */
 
 .footer{
@@ -617,195 +698,813 @@ nav a:hover::after{
 }
 
 /* ==========================================
-   MOBILE RESPONSIVE (Tablets & Phones)
+   MODELS PAGES
+========================================== */
+
+.models-page {
+    min-height: 100vh;
+    padding: 45px 8% 80px;
+    background: #0D0D0D;
+}
+
+.models-page-header {
+    margin-bottom: 35px;
+
+    opacity: 0;
+    transform: translateY(35px);
+
+    animation: modelHeaderReveal .8s ease forwards;
+}
+
+.models-back {
+    display: inline-block;
+    margin-bottom: 18px;
+
+    color: #C9A227;
+    text-decoration: none;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+
+    transition: .3s ease;
+}
+
+.models-back:hover {
+    color: #F5D76E;
+    transform: translateX(-4px);
+}
+
+/* ---------- Model Category Tabs - Desktop ---------- */
+
+.models-tabs {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+
+    margin-top: 10px;
+    margin-bottom: 14px;
+}
+
+.models-tabs a {
+    position: relative;
+
+    color: #EAEAEA;
+    text-decoration: none;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: color .3s ease;
+}
+
+.models-tabs a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+
+    width: 0;
+    height: 2px;
+
+    background: #D4AF37;
+
+    transition: width .3s ease;
+}
+
+.models-tabs a:hover,
+.models-tabs a.active {
+    color: #D4AF37;
+}
+
+.models-tabs a:hover::after,
+.models-tabs a.active::after {
+    width: 100%;
+}
+
+/* Mobile-only page title hidden on desktop */
+
+.mobile-model-title {
+    display: none;
+}
+
+.models-page-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 600;
+
+    color: #D4AF37;
+
+    margin-bottom: 8px;
+}
+
+.models-page-header p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: #BDBDBD;
+}
+
+.models-page-header .models-note {
+    margin-top: 10px;
+    max-width: 950px;
+
+    font-size: 13px;
+    line-height: 1.6;
+    color: #8F8F8F;
+
+    font-style: italic;
+}
+
+.models-page-header .models-note strong {
+    color: #C9A227;
+    font-weight: 500;
+    font-style: normal;
+}
+
+/* ---------- Page Load Reveal Animation ---------- */
+
+@keyframes modelHeaderReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------- Models Grid ---------- */
+
+.models-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+
+/* ---------- Individual Model Card ---------- */
+
+.model-item {
+    background: #181818;
+
+    border: 1px solid rgba(212, 175, 55, .18);
+    border-radius: 16px;
+
+    overflow: hidden;
+    cursor: pointer;
+
+    opacity: 0;
+    transform: translateY(45px);
+    animation: modelCardReveal .8s ease forwards;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+@keyframes modelCardReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.model-item:nth-child(1) {
+    animation-delay: .20s;
+}
+
+.model-item:nth-child(2) {
+    animation-delay: .35s;
+}
+
+.model-item:nth-child(3) {
+    animation-delay: .50s;
+}
+
+.model-item:nth-child(4) {
+    animation-delay: .65s;
+}
+
+.model-item:nth-child(5) {
+    animation-delay: .80s;
+}
+
+.model-item:nth-child(6) {
+    animation-delay: .95s;
+}
+
+.model-item:nth-child(7) {
+    animation-delay: 1.10s;
+}
+
+.model-item:nth-child(8) {
+    animation-delay: 1.25s;
+}
+
+.model-item:nth-child(9) {
+    animation-delay: 1.40s;
+}
+
+.model-item:nth-child(10) {
+    animation-delay: 1.55s;
+}
+
+.model-item:nth-child(11) {
+    animation-delay: 1.70s;
+}
+
+.model-item:hover {
+    transform: translateY(-6px);
+
+    border-color: #D4AF37;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .40),
+        0 0 18px rgba(212, 175, 55, .12);
+}
+
+
+/* ---------- Model Image ---------- */
+
+.model-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+    background: #111;
+}
+
+.model-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+    transition: transform .5s ease;
+}
+
+/*
+   Tabletop desktop cards intentionally use the same 4:3 image area
+   as Temple/Custom cards, so all cards stay compact and aligned.
+*/
+.tabletop-page .model-image {
+    aspect-ratio: 4 / 3;
+}
+
+.tabletop-page .model-image img {
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* Zoom out only KalaForge custom model */
+
+.model-image img.custom-model-zoomout {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    transform: scale(1);
+}
+
+.model-item:hover .model-image img {
+    transform: scale(1.04);
+}
+
+.model-item:hover .model-image img.custom-model-zoomout {
+    transform: scale(1.02);
+}
+
+
+/* ---------- Model Name ---------- */
+
+.model-info {
+    padding: 14px 16px 16px;
+}
+
+.model-info h2 {
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 17px;
+    font-weight: 500;
+
+    color: #FFFFFF;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================
+MOBILE RESPONSIVE (Tablets & Phones)
 ========================================== */
 
 @media (max-width:768px){
 
-/* ---------- Navbar ---------- */
+    /* ---------- Navbar ---------- */
 
-/* ---------- Navbar ---------- */
+    /* ---------- Navbar ---------- */
 
-/* ---------- Navbar ---------- */
+    /* ---------- Navbar ---------- */
 
-.navbar{
+    .navbar{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        z-index:9999;
+
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+
+        padding:10px 8px;
+
+        background:rgba(13,13,13,.96);
+        backdrop-filter:blur(10px);
+
+        border-bottom:1px solid rgba(212,175,55,.12);
+    }
+
+    .latha{
+        position:static;
+        width:170px;
+        max-width:none;
+    }
+
+    .menu-toggle{
+        display:block;
+
+        font-size:32px;
+        color:#D4AF37;
+        cursor:pointer;
+    }
+
+    nav{
+        position:absolute;
+
+        top:100%;
+        left:0;
+        right:0;
+
+        display:none;
+        flex-direction:column;
+        align-items:center;
+        gap:18px;
+
+        padding:20px 0;
+
+        background:#111;
+        border-top:1px solid rgba(212,175,55,.2);
+    }
+
+    nav a{
+        font-size:18px;
+    }
+
+    nav.active{
+        display:flex;
+    }
+    /* ---------- Home ---------- */
+
+    .logo{
+        width:220px;
+        margin-bottom:10px;
+    }
+
+    .hero{
+        min-height:100vh;
+
+        padding-top:45px;
+    }
+
+    .hero h1{
+        font-size:42px;
+        line-height:1.1;
+        text-align:center;
+        margin-top:0;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .btn{
+        margin-top:55px;
+        padding:16px 40px;
+    }
+
+    /* ---------- Portfolio ---------- */
+
+    .portfolio{
+        padding-top:10px;
+        padding-bottom:70px;
+    }
+
+    .portfolio h2{
+        font-size:34px;
+        line-height:1.2;
+        margin-bottom:15px;
+    }
+
+    .portfolio-grid{
+        grid-template-columns:1fr;
+        gap:14px;
+    }
+
+    .portfolio-grid .card:nth-child(3){
+        grid-column:auto;
+        width:100%;
+    }
+    .card{
+        height:150px;
+    }
+
+    .card-content{
+        left:12px;
+        right:12px;
+        bottom:12px;
+    }
+
+    .card-content h3{
+        font-size:18px;
+    }
+
+    .card-content span{
+        font-size:22px;
+    }
+
+    /* ---------- Services ---------- */
+
+    .services{
+        min-height:auto;
+        padding-top:10px;
+        padding-bottom:25px;
+    }
+
+    .services h2{
+        font-size:32px;
+        line-height:1.2;
+        margin-bottom:16px;
+    }
+
+    .services-grid{
+        grid-template-columns:1fr;
+        gap:12px;
+        margin-top:0;
+    }
+
+    .service-card{
+        padding:14px 18px;
+        border-radius:14px;
+    }
+
+    .service-card h3{
+        font-size:20px;
+        line-height:1.25;
+        margin-bottom:8px;
+    }
+
+    .service-card p{
+        font-size:14px;
+        line-height:1.5;
+    }
+
+    /* ---------- About ---------- */
+
+    .about{
+        grid-template-columns:1fr;
+        gap:12px;
+        padding-top:10px;
+        padding-bottom:70px;
+    }
+
+    .about-video{
+        height:280px;
+    }
+
+    .about-content h2{
+        font-size:32px;
+        margin-bottom:25px;
+        margin-top:0;
+    }
+
+    /* ---------- Contact ---------- */
+
+    .contact{
+        padding-top:10px;
+        padding-bottom:70px;
+    }
+
+    .contact h2{
+        font-size:34px;
+        line-height:1.2;
+        margin-bottom:25px;
+    }
+
+    .contact-subtitle{
+        font-size:16px;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+        margin-top:35px;
+    }
+    .whatsapp-btn{
+        width:55px;
+        height:55px;
+        right:15px;
+        bottom:15px;
+    }
+
+    .whatsapp-btn img{
+        width:30px;
+        height:30px;
+    }
+
+    .scroll-top{
+
+        right:15px;
+        bottom:85px;
+
+        width:48px;
+        height:48px;
+
+        font-size:22px;
+
+    }
+
+    /* ---------- Models Navigation - Mobile ---------- */
+
+    .models-tabs {
+        display: none;
+    }
+
+    .mobile-model-title {
+        display: block;
+
+        margin: 6px 0 8px;
+
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 32px;
+        line-height: 1.15;
+        font-weight: 600;
+
+        color: #D4AF37;
+    }
+
+    /* ---------- Temple Models Page ---------- */
+
+    .models-page{
+        padding:25px 16px 50px;
+    }
+
+    .models-page-header{
+        margin-bottom:22px;
+    }
+
+    .models-back{
+        font-size:14px;
+        margin-bottom:14px;
+    }
+
+    .models-page-header h1{
+        font-size:36px;
+        margin-bottom:6px;
+    }
+
+    .models-page-header p{
+        font-size:14px;
+        line-height:1.5;
+    }
+
+    .models-page-header .models-note {
+        margin-top: 8px;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .models-grid{
+        grid-template-columns:repeat(2, 1fr);
+        gap:12px;
+    }
+
+    .model-item{
+        border-radius:12px;
+    }
+
+    .model-image{
+        aspect-ratio:1 / 1;
+    }
+
+    .model-info{
+        padding:10px 10px 12px;
+    }
+
+    .model-info h2{
+        font-size:14px;
+    }
+
+}
+
+/* ==========================
+WhatsApp Floating Button
+========================== */
+
+.whatsapp-btn{
     position:fixed;
-    top:0;
-    left:0;
-    width:100%;
+    bottom:25px;
+    right:25px;
+
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+    background:#25D366;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.35);
+
     z-index:9999;
 
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    padding:10px 8px;
-
-    background:rgba(13,13,13,.96);
-    backdrop-filter:blur(10px);
-
-    border-bottom:1px solid rgba(212,175,55,.12);
+    transition:.3s ease;
 }
 
-.latha{
-    position:static;
-    width:170px;
-    max-width:none;
+.whatsapp-btn:hover{
+    transform:scale(1.1);
 }
 
-.menu-toggle{
-    display:block;
+@keyframes whatsappPulse{
 
-    font-size:32px;
-    color:#D4AF37;
-    cursor:pointer;
+    0%{
+        transform:scale(1);
+        box-shadow:0 8px 25px rgba(37,211,102,.45);
+    }
+
+    50%{
+        transform:scale(1.12);
+        box-shadow:0 8px 35px rgba(37,211,102,.75);
+    }
+
+    100%{
+        transform:scale(1);
+        box-shadow:0 8px 25px rgba(37,211,102,.45);
+    }
+
 }
 
-nav{
+.whatsapp-btn{
+
+    animation:whatsappPulse 2s infinite;
+    overflow: visible;
+
+}
+
+.whatsapp-btn img{
+    width:36px;
+    height:36px;
+}
+
+/* Tooltip */
+
+.wa-tooltip{
+
     position:absolute;
 
-    top:100%;
-    left:0;
-    right:0;
+    right:72px;
+    top:50%;
+    transform:translateY(-50%);
 
-    display:none;
-    flex-direction:column;
-    align-items:center;
-    gap:18px;
+    background:#fff;
+    color:#D4AF37;
 
-    padding:20px 0;
+    padding:10px 14px;
 
-    background:#111;
-    border-top:1px solid rgba(212,175,55,.2);
+    border-radius:18px;
+
+    font-size:14px;
+    font-family:'Poppins',sans-serif;
+
+    white-space:nowrap;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.35);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:all .3s ease;
+    border:2px solid #D4AF37;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
 }
 
-nav a{
-    font-size:18px;
+.wa-tooltip.show{
+
+    opacity:1;
+    visibility:visible;
+
+}
+.wa-tooltip::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:50%;
+    right:-10px;
+
+    transform:translateY(-50%);
+
+    width:0;
+    height:0;
+
+    border-top:10px solid transparent;
+    border-bottom:10px solid transparent;
+    border-left:12px solid #fff;
+
 }
 
-nav.active{
+.whatsapp-btn:hover .wa-tooltip{
+
+    opacity:1;
+    visibility:visible;
+
+    right:90px;
+
+}
+
+/* ==========================
+Scroll To Top Button
+========================== */
+
+.scroll-top{
+
+    position:fixed;
+
+    right:30px;
+    bottom:105px;
+
+    width:55px;
+    height:55px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#D4AF37;
+    color:#111;
+
+    font-size:26px;
+    font-weight:bold;
+
+    cursor:pointer;
+
     display:flex;
-}
-/* ---------- Home ---------- */
+    align-items:center;
+    justify-content:center;
 
-.logo{
-    width:220px;
-}
+    box-shadow:0 8px 25px rgba(0,0,0,.35);
 
-.hero{
-    min-height:100vh;
-    
-    padding-top:45px;
-}
+    z-index:9998;
 
-.hero h1{
-    font-size:42px;
-    line-height:1.1;
-    text-align:center;
+    opacity:0;
+    visibility:hidden;
+
+    transition:all .3s ease;
+    transform:translateY(15px);
+
 }
 
-.hero p{
-    font-size:18px;
+.scroll-top:hover{
+
+    transform:translateY(-5px);
+
+    background:#E6C65C;
+
 }
 
-.btn{
-    margin-top:55px;
-    padding:16px 40px;
-}
-
-/* ---------- Portfolio ---------- */
-
-.portfolio{
-    padding-top:10px;
-    padding-bottom:70px;
-}
-
-.portfolio h2{
-    font-size:34px;
-    line-height:1.2;
-    margin-bottom:15px;
-}
-
-.portfolio-grid{
-    grid-template-columns:1fr;
-    gap:14px;
-}
-
-.card{
-    height:150px;
-}
-
-.card-content{
-    left:12px;
-    right:12px;
-    bottom:12px;
-}
-
-.card-content h3{
-    font-size:18px;
-}
-
-.card-content span{
-    font-size:22px;
-}
-
-/* ---------- Services ---------- */
-
-.services{
-    padding-top:10px;
-    padding-bottom:70px;
-}
-
-.services h2{
-    font-size:34px;
-    line-height:1.2;
-    margin-bottom:25px;
-}
-
-.services-grid{
-    grid-template-columns:1fr;
-    margin-top:35px;
-}
-
-/* ---------- About ---------- */
-
-.about{
-    grid-template-columns:1fr;
-    gap:35px;
-    padding-top:30px;
-    padding-bottom:70px;
-}
-
-.about-video{
-    height:280px;
-}
-
-.about-content h2{
-    font-size:32px;
-    margin-bottom:25px;
-    margin-top:-105px;
-}
-
-/* ---------- Contact ---------- */
-
-.contact{
-    padding-top:10px;
-    padding-bottom:70px;
-}
-
-.contact h2{
-    font-size:34px;
-    line-height:1.2;
-    margin-bottom:25px;
-}
-
-.contact-subtitle{
-    font-size:16px;
-}
-
-.contact-grid{
-    grid-template-columns:1fr;
-    margin-top:35px;
-}
-
+.scroll-top.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
 }

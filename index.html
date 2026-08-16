@@ -46,6 +46,8 @@
     <link rel="icon" type="image/png" href="images/favicon_512.png">
     <link rel="apple-touch-icon" href="images/favicon_512.png">
     <link rel="preload" href="images/logo.jpeg" as="image">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
@@ -77,6 +79,10 @@
 
     <a href="#portfolio" class="btn" aria-label="Explore our portfolio">Explore Our Work</a>
 
+    <a href="#portfolio" class="scroll-down" aria-label="Scroll to Portfolio">
+    <i class="fas fa-chevron-down"></i>
+    </a>
+
 </section>
 
 
@@ -86,41 +92,44 @@
 
     <div class="portfolio-grid">
 
-        <div class="card reveal-card">
+        <a href="temple-models.html"
+           class="card reveal-card"
+           aria-label="View Temple Models">
+
             <img src="images/temple.jpeg" alt="Temple Models">
 
             <div class="card-content">
                 <h3>Temple Models</h3>
                 <span>→</span>
             </div>
-        </div>
 
-        <div class="card reveal-card">
-            <img src="images/architecture.jpeg" alt="Architecture">
+        </a>
 
-            <div class="card-content">
-                <h3>Architecture</h3>
-                <span>→</span>
-            </div>
-        </div>
+        <a href="tabletop-models.html"
+           class="card reveal-card"
+           aria-label="View Tabletop Models">
 
-        <div class="card reveal-card">
-            <img src="images/interior.jpeg" alt="Interior Design">
+            <img src="images/interior.jpeg" alt="Tabletop Models">
 
             <div class="card-content">
-                <h3>Interior Design</h3>
+                <h3>Tabletop Models</h3>
                 <span>→</span>
             </div>
-        </div>
 
-        <div class="card reveal-card">
-            <img src="images/printing.jpeg" alt="3D Printing">
+        </a>
+
+        <a href="custom-models.html"
+           class="card reveal-card"
+           aria-label="View Custom Models">
+
+            <img src="images/custom-models-flat-blue.png" alt="Custom Models">
 
             <div class="card-content">
-                <h3>3D Printing</h3>
+                <h3>Custom Models</h3>
                 <span>→</span>
             </div>
-        </div>
+
+        </a>
 
     </div>
 
@@ -133,27 +142,39 @@
 
     <div class="services-grid">
 
-        <div class="service-card reveal-card">
-            <h3>Temple Modeling</h3>
-            <p>Detailed 3D temple models with traditional architectural accuracy.</p>
-        </div>
-
-        <div class="service-card reveal-card">
-            <h3>Architecture</h3>
-            <p>Modern architectural visualization and presentation models.</p>
-        </div>
-
-        <div class="service-card reveal-card">
-            <h3>Interior Design</h3>
-            <p>Elegant interior concepts, renders and visualization.</p>
-        </div>
-
-        <div class="service-card reveal-card">
-            <h3>3D Printing</h3>
-            <p>High-quality resin and FDM printing for prototypes and models.</p>
-        </div>
-
+    <div class="service-card reveal-card">
+        <h3>Temple Modeling</h3>
+        <p>
+            Detailed 3D models of temples, gopurams and mandapams
+            inspired by traditional architecture.
+        </p>
     </div>
+
+    <div class="service-card reveal-card">
+        <h3>Tabletop Modeling</h3>
+        <p>
+            Creative devotional and decorative models designed
+            for tabletop display.
+        </p>
+    </div>
+
+    <div class="service-card reveal-card">
+        <h3>Custom 3D Modeling</h3>
+        <p>
+            Unique 3D models created from your idea, sketch,
+            photo or reference.
+        </p>
+    </div>
+
+    <div class="service-card reveal-card">
+        <h3>3D Printing</h3>
+        <p>
+            High-quality resin and FDM printing for display models,
+            gifts and prototypes.
+        </p>
+    </div>
+
+</div>
 
 </section>
 
@@ -179,20 +200,20 @@
 
         <h2 id="about-heading">About KalaForge Studio</h2>
 
-        <p>
-            KalaForge Studio combines India's rich architectural heritage
-            with modern 3D design and printing technology. We specialize
-            in creating high-quality temple models, architectural
-            visualizations, interior concepts and precision 3D prints.
-        </p>
+       <p>
+    KalaForge Studio transforms traditional inspiration and original
+    ideas into detailed 3D models. From temples and devotional tabletop
+    pieces to custom creations, every design is crafted with careful
+    proportions, intricate detailing, and a focus on creating beautiful,
+    print-ready models.
+</p>
 
-        <div class="about-list">
-            <div>✓ Temple Modeling</div>
-            <div>✓ Architecture Design</div>
-            <div>✓ Interior Visualization</div>
-            <div>✓ 3D Printing</div>
-        </div>
-
+<div class="about-list">
+    <div>✓ Detailed Temple &amp; Heritage Models</div>
+    <div>✓ Devotional Tabletop Creations</div>
+    <div>✓ Custom Models from Your Ideas</div>
+    <div>✓ Precision Resin &amp; FDM Printing</div>
+</div>
     </div>
 
 </section>
@@ -217,14 +238,14 @@
 
         <div class="contact-card">
             <h3>Phone</h3>
-            <a href="tel:+919876543210">
-                +91 98765 43210
+            <a href="tel:+916300591164">
+                +91 63005 91164
             </a>
         </div>
 
         <div class="contact-card">
             <h3>Location</h3>
-            <p>Andhra Pradesh, India</p>
+            <p>Hyderabad, India</p>
         </div>
 
     </div>
@@ -249,7 +270,7 @@
 
     <div class="footer-contact">
         <p>📧 kalaforgestudio@gmail.com</p>
-        <p>📍 Andhra Pradesh, India</p>
+        <p>📍 Hyderabad, India</p>
     </div>
 
     <div class="footer-copy">
@@ -257,7 +278,21 @@
     </div>
 
 </footer>
+<button class="scroll-top" aria-label="Scroll to Top">
+    <i class="fas fa-chevron-up"></i>
+</button>
+<a
+    href="https://wa.me/916300591164?text=Hello%20KalaForge%20Studio,%20I%20am%20interested%20in%20your%20services.%20Please%20share%20more%20details."
+    class="whatsapp-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp">
 
+    <span class="wa-tooltip">Chat with us</span>
+
+    <img src="images/whatsapp.png" alt="WhatsApp">
+
+</a>
 <script src="script.js"></script>
 
 </body>

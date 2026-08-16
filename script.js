@@ -1,4 +1,4 @@
-document.querySelectorAll('nav a, .btn').forEach(link => {
+document.querySelectorAll('nav a, .btn, .scroll-down').forEach(link => {
 
     link.addEventListener('click', function(e) {
 
@@ -151,6 +151,74 @@ document.addEventListener("click", (e) => {
         !menuToggle.contains(e.target)
     ) {
         nav.classList.remove("active");
+    }
+
+});
+
+/* ==========================
+   Scroll To Top Button
+========================== */
+
+const scrollBtn = document.querySelector(".scroll-top");
+
+// Show / Hide button while scrolling
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 300) {
+        scrollBtn.classList.add("show");
+    } else {
+        scrollBtn.classList.remove("show");
+    }
+
+});
+
+// Smooth scroll to top
+scrollBtn.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+const whatsappBtn = document.querySelector(".whatsapp-btn");
+const tooltip = document.querySelector(".wa-tooltip");
+
+// Show for 5 seconds on page load
+window.addEventListener("load", () => {
+    tooltip.classList.add("show");
+
+    setTimeout(() => {
+        tooltip.classList.remove("show");
+    }, 5000);
+});
+
+// ============================
+// Fix Portfolio position when returning from another page
+// ============================
+
+window.addEventListener("load", () => {
+
+    if (window.location.hash === "#portfolio") {
+
+        const portfolioSection = document.getElementById("portfolio");
+        const navbar = document.querySelector(".navbar");
+
+        if (!portfolioSection || !navbar) return;
+
+        setTimeout(() => {
+
+            const targetPosition =
+                portfolioSection.offsetTop -
+                navbar.offsetHeight;
+
+            window.scrollTo({
+                top: targetPosition,
+                behavior: "auto"
+            });
+
+        }, 50);
     }
 
 });
