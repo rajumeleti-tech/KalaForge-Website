@@ -1039,9 +1039,11 @@ MOBILE RESPONSIVE (Tablets & Phones)
     }
 
     .hero{
-        min-height:100vh;
+        min-height:auto;
 
-        padding-top:45px;
+        /* Keep hero content below the fixed mobile navbar */
+        padding-top:105px;
+        padding-bottom:40px;
     }
 
     .hero h1{
@@ -1063,8 +1065,9 @@ MOBILE RESPONSIVE (Tablets & Phones)
     /* ---------- Portfolio ---------- */
 
     .portfolio{
+        min-height:auto;
         padding-top:10px;
-        padding-bottom:70px;
+        padding-bottom:40px;
     }
 
     .portfolio h2{
@@ -1104,6 +1107,7 @@ MOBILE RESPONSIVE (Tablets & Phones)
     /* ---------- About ---------- */
 
     .about{
+        min-height:auto;
         grid-template-columns:1fr;
         gap:12px;
         padding-top:10px;
@@ -1236,24 +1240,6 @@ MOBILE RESPONSIVE (Tablets & Phones)
         font-size:14px;
     }
 
-
-    /* ==========================================
-   REMOVE EXTRA MOBILE SECTION GAPS
-========================================== */
-
-.hero{
-    min-height:auto;
-    padding-bottom:40px;
-}
-
-.portfolio{
-    min-height:auto;
-    padding-bottom:40px;
-}
-
-.about{
-    min-height:auto;
-}
 
 }
 
