@@ -22,25 +22,24 @@ document.querySelectorAll('nav a, .btn, .scroll-down').forEach(link => {
 
         function animation(currentTime){
 
-            if(start===null) start=currentTime;
+            if(start === null) start = currentTime;
 
-            const timeElapsed=currentTime-start;
+            const timeElapsed = currentTime - start;
 
-            const progress=Math.min(timeElapsed/duration,1);
+            const progress = Math.min(timeElapsed / duration, 1);
 
-            const ease=progress<0.5
-                ?2*progress*progress
-                :1-Math.pow(-2*progress+2,2)/2;
+            const ease = progress < 0.5
+                ? 2 * progress * progress
+                : 1 - Math.pow(-2 * progress + 2, 2) / 2;
 
             window.scrollTo(
                 0,
-                startPosition + distance*ease
+                startPosition + distance * ease
             );
 
-            if(timeElapsed<duration){
+            if(timeElapsed < duration){
                 requestAnimationFrame(animation);
             }
-
         }
 
         requestAnimationFrame(animation);
@@ -49,28 +48,29 @@ document.querySelectorAll('nav a, .btn, .scroll-down').forEach(link => {
 
 });
 
-const sections=document.querySelectorAll("section");
-const navLinks=document.querySelectorAll(".nav-link");
 
-window.addEventListener("scroll",()=>{
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav-link");
 
-    let current="";
+window.addEventListener("scroll", () => {
 
-    sections.forEach(section=>{
+    let current = "";
 
-        const sectionTop=section.offsetTop-120;
+    sections.forEach(section => {
 
-        if(window.pageYOffset>=sectionTop){
-            current=section.getAttribute("id");
+        const sectionTop = section.offsetTop - 120;
+
+        if(window.pageYOffset >= sectionTop){
+            current = section.getAttribute("id");
         }
 
     });
 
-    navLinks.forEach(link=>{
+    navLinks.forEach(link => {
 
         link.classList.remove("active");
 
-        if(link.getAttribute("href")==="#"+current){
+        if(link.getAttribute("href") === "#" + current){
             link.classList.add("active");
         }
 
@@ -78,16 +78,17 @@ window.addEventListener("scroll",()=>{
 
 });
 
-const reveals=document.querySelectorAll(".reveal");
+
+const reveals = document.querySelectorAll(".reveal");
 
 function revealSections(){
 
-    reveals.forEach(section=>{
+    reveals.forEach(section => {
 
-        const windowHeight=window.innerHeight;
-        const revealTop=section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        const revealTop = section.getBoundingClientRect().top;
 
-        if(revealTop<windowHeight-120){
+        if(revealTop < windowHeight - 120){
             section.classList.add("active");
         }
 
@@ -95,25 +96,26 @@ function revealSections(){
 
 }
 
-window.addEventListener("scroll",revealSections);
+window.addEventListener("scroll", revealSections);
 
 revealSections();
 
-const cards=document.querySelectorAll(".reveal-card");
+
+const cards = document.querySelectorAll(".reveal-card");
 
 function revealCards(){
 
-    cards.forEach((card,index)=>{
+    cards.forEach((card, index) => {
 
-        const top=card.getBoundingClientRect().top;
+        const top = card.getBoundingClientRect().top;
 
-        if(top<window.innerHeight-100){
+        if(top < window.innerHeight - 100){
 
-            setTimeout(()=>{
+            setTimeout(() => {
 
                 card.classList.add("show");
 
-            },index*150);
+            }, index * 150);
 
         }
 
@@ -121,9 +123,10 @@ function revealCards(){
 
 }
 
-window.addEventListener("scroll",revealCards);
+window.addEventListener("scroll", revealCards);
 
 revealCards();
+
 
 // ============================
 // Mobile Hamburger Menu
@@ -138,9 +141,11 @@ menuToggle.addEventListener("click", () => {
 
 // Close menu after clicking a link
 document.querySelectorAll(".navbar nav a").forEach(link => {
+
     link.addEventListener("click", () => {
         nav.classList.remove("active");
     });
+
 });
 
 // Close menu when clicking outside
@@ -154,6 +159,7 @@ document.addEventListener("click", (e) => {
     }
 
 });
+
 
 /* ==========================
    Scroll To Top Button
@@ -182,17 +188,21 @@ scrollBtn.addEventListener("click", () => {
 
 });
 
+
 const whatsappBtn = document.querySelector(".whatsapp-btn");
 const tooltip = document.querySelector(".wa-tooltip");
 
 // Show for 5 seconds on page load
 window.addEventListener("load", () => {
+
     tooltip.classList.add("show");
 
     setTimeout(() => {
         tooltip.classList.remove("show");
     }, 5000);
+
 });
+
 
 // ============================
 // Fix Portfolio position when returning from another page

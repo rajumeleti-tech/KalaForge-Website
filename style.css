@@ -379,59 +379,6 @@ PORTFOLIO
 }
 
 /* =========================
-SERVICES
-========================= */
-
-.services{
-    min-height:100vh;
-    padding:0px 8% 30px;
-    background:#0D0D0D;
-    scroll-margin-top:85px;
-}
-
-.services h2{
-    text-align:center;
-    font-family:'Cormorant Garamond', serif;
-    font-size:54px;
-    color:#D4AF37;
-    margin-bottom:30px;
-}
-
-.services-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:18px;
-}
-
-.service-card{
-    background:#1A1A1A;
-    padding:28px;
-    border-radius:18px;
-    border:1px solid rgba(212,175,55,.15);
-
-    transition:.3s;
-}
-
-.service-card:hover{
-    transform:translateY(-8px);
-    border-color:#D4AF37;
-    box-shadow:0 0 20px rgba(212,175,55,.15);
-}
-
-.service-card h3{
-    color:#D4AF37;
-    font-size:24px;
-    margin-bottom:12px;
-    font-family:'Poppins',sans-serif;
-}
-
-.service-card p{
-    color:#CFCFCF;
-    line-height:1.6;
-    font-size:16px;
-}
-
-/* =========================
 ABOUT
 ========================= */
 
@@ -1153,41 +1100,6 @@ MOBILE RESPONSIVE (Tablets & Phones)
         font-size:22px;
     }
 
-    /* ---------- Services ---------- */
-
-    .services{
-        min-height:auto;
-        padding-top:10px;
-        padding-bottom:25px;
-    }
-
-    .services h2{
-        font-size:32px;
-        line-height:1.2;
-        margin-bottom:16px;
-    }
-
-    .services-grid{
-        grid-template-columns:1fr;
-        gap:12px;
-        margin-top:0;
-    }
-
-    .service-card{
-        padding:14px 18px;
-        border-radius:14px;
-    }
-
-    .service-card h3{
-        font-size:20px;
-        line-height:1.25;
-        margin-bottom:8px;
-    }
-
-    .service-card p{
-        font-size:14px;
-        line-height:1.5;
-    }
 
     /* ---------- About ---------- */
 
